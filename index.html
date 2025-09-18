@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* Calculator Container */
+      .calculator {
+        width: 260px;
+        background: #f2f2f2;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Display */
+      .display {
+        background: #222;
+        color: white;
+        font-size: 2.5rem;
+        text-align: right;
+        padding: 15px;
+        height: 70px;
+        box-sizing: border-box;
+      }
+
+      /* Buttons Grid */
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-gap: 1px;
+        background: #ddd;
+      }
+
+      /* General Button Style */
+      button {
+        background: white;
+        border: none;
+        font-size: 1.4rem;
+        padding: 20px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      button:hover {
+        background: #f1f1f1;
+      }
+
+      /* Operators */
+      button.op {
+        background: #e9e9e9;
+        font-weight: bold;
+      }
+
+      /* Equal Button */
+      button.equal {
+        background: #ff6a33;
+        color: white;
+        grid-row: span 4; /* Make it tall like in the image */
+        font-size: 1.6rem;
+      }
+
+      /* Special Button (CE, . , 0) */
+      button.special {
+        background: #fafafa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <div class="display">
+        <span></span>
+      </div>
+      <div class="buttons">
+        <button class="op">+</button>
+        <button class="op">-</button>
+        <button class="op">×</button>
+        <button class="op">÷</button>
+        <button onclick="oninsert('7')">7</button>
+        <button onclick="oninsert('8')">8</button>
+        <button onclick="oninsert('9')">9</button>
+        <button class="equal">=</button>
+        <button onclick="oninsert('4')">4</button>
+        <button onclick="oninsert('5')">5</button>
+        <button onclick="oninsert('6')">6</button>
+        <button onclick="oninsert('1')">1</button>
+        <button onclick="oninsert('2')">2</button>
+        <button onclick="oninsert('3')">3</button>
+        <button onclick="oninsert('0')">0</button>
+        <button class="special">.</button>
+        <button class="special">CE</button>
+      </div>
+    </div>
+
+    <script>
+
+      // buttons.forEach(button => {
+      //     button.addEventListener('click', () => {
+      //      const value = button.textContent;
+      //   let num1=
+
+      //   let nums = "";
+      //   function oninsert(x) {
+      //     nums += x;
+
+      //     console.log(nums);
+      //   }
+
+      //   document.querySelector(".display").innerHTML= nums;
+
+      let display = document.querySelector(".display");
+      let buttons = document.querySelectorAll("button");
+
+      let first = ""; 
+      let operator = ""; 
+      let second = ""; 
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          let value = btn.textContent;
+
+          if (!isNaN(value) || value === ".") {
+           
+            if (operator === "") {
+              first += value;
+              display.textContent = first;
+            } else {
+              second += value;
+              display.textContent = second;
+            }
+          } else if (["+", "-", "×", "÷"].includes(value)) {
+            operator = value;
+          } else if (value === "=") {
+            let result = 0;
+            const a = parseFloat(first);
+            const b = parseFloat(second);
+
+            if (operator === "+") result = a + b;
+            if (operator === "-") result = a - b;
+            if (operator === "×") result = a * b;
+            if (operator === "÷") result = b !== 0 ? a / b : "error";
+
+            display.textContent = result;
+          
+            first = result.toString();
+            operator = "";
+            second = "";
+          } else if (value === "CE") {
+            first = operator = second = "";
+            display.textContent = "0";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
